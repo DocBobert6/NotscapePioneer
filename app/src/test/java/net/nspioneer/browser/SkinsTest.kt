@@ -1,12 +1,13 @@
 package net.nspioneer.browser
 
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Outline
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Density
@@ -40,10 +41,13 @@ import org.junit.Test
  */
 class SkinsTest {
 
-    /** Corner radius in px at density 1, for shape pins. */
-    private fun radiusPx(shape: Shape): Float =
-        (shape as RoundedCornerShape).topStart
-            .calculateSizePx(Size(200f, 200f), Density(1f))
+    /** Top corner radius in px at density 1, for shape pins. */
+    private fun radiusPx(shape: Shape): Float {
+        val outline = shape.createOutline(
+            Size(200f, 200f), LayoutDirection.Ltr, Density(1f)
+        ) as Outline.Rounded
+        return outline.roundRect.topLeftCornerRadius.x
+    }
 
     // A stand-in dynamic palette with unmistakable values, so a
     // role's source (skin or phone) is never ambiguous.
