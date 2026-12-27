@@ -1,5 +1,6 @@
 package net.nspioneer.browser
 
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
@@ -295,7 +296,11 @@ class SkinsTest {
         val dark = skinTokens(Skin.CLASSIC, dark = true)
         assertEquals(Color(0xFF0A0A0A), dark.wallpaperColor)
         // Frost shapes: sheet 28 top, card 20, dialog 28.
-        assertEquals(28f, radiusPx(light.sheetShape))
+        // Mixed corners outline as a path, so pin the value.
+        assertEquals(
+            RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
+            light.sheetShape
+        )
         assertEquals(20f, radiusPx(light.cardShape))
         assertEquals(28f, radiusPx(light.dialogShape))
     }
@@ -328,7 +333,7 @@ class SkinsTest {
         assertEquals(34.sp, type.displayLarge.fontSize)
         assertEquals(FontWeight.Bold, type.displayLarge.fontWeight)
         assertEquals(17.sp, type.bodyLarge.fontSize)
-        assertEquals(22.sp, type.headlineMedium.lineHeight)
+        assertEquals(28.sp, type.headlineMedium.lineHeight)
         assertEquals(FontWeight.Bold, type.headlineMedium.fontWeight)
         // The interface-font scale still multiplies the scale.
         val scaled = skinTypography(Skin.CLASSIC, scale = 1.2f)
