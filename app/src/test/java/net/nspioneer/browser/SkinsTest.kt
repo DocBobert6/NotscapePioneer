@@ -1,9 +1,12 @@
 package net.nspioneer.browser
 
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Density
@@ -36,6 +39,11 @@ import org.junit.Test
  * no composition, no Robolectric.
  */
 class SkinsTest {
+
+    /** Corner radius in px at density 1, for shape pins. */
+    private fun radiusPx(shape: Shape): Float =
+        (shape as RoundedCornerShape).topStart
+            .calculateSizePx(Size(200f, 200f), Density(1f))
 
     // A stand-in dynamic palette with unmistakable values, so a
     // role's source (skin or phone) is never ambiguous.
@@ -283,20 +291,9 @@ class SkinsTest {
         val dark = skinTokens(Skin.CLASSIC, dark = true)
         assertEquals(Color(0xFF0A0A0A), dark.wallpaperColor)
         // Frost shapes: sheet 28 top, card 20, dialog 28.
-        val density = Density(1f)
-        val size = androidx.compose.ui.geometry.Size(200f, 200f)
-        assertEquals(
-            28f,
-            light.sheetShape.topStart.calculateSizePx(size, density)
-        )
-        assertEquals(
-            20f,
-            light.cardShape.topStart.calculateSizePx(size, density)
-        )
-        assertEquals(
-            28f,
-            light.dialogShape.topStart.calculateSizePx(size, density)
-        )
+        assertEquals(28f, radiusPx(light.sheetShape))
+        assertEquals(20f, radiusPx(light.cardShape))
+        assertEquals(28f, radiusPx(light.dialogShape))
     }
 
     @Test
@@ -312,24 +309,17 @@ class SkinsTest {
         assertEquals(7.dp, depth.cardElevation)
         assertEquals(1.dp, depth.cardBorderWidth)
         assertNull(depth.rimColor)
-        val density = Density(1f)
-        val size = androidx.compose.ui.geometry.Size(200f, 200f)
-        assertEquals(
-            24f,
-            depth.cardShape.topStart.calculateSizePx(size, density)
-        )
+        assertEquals(24f, radiusPx(depth.cardShape))
     }
 
     @Test
     fun classicShapesAndTypeAreUnchanged() {
-        val density = Density(1f)
-        val size = androidx.compose.ui.geometry.Size(200f, 200f)
         val shapes = skinShapes(Skin.CLASSIC)
-        assertEquals(8f, shapes.extraSmall.topStart.calculateSizePx(size, density))
-        assertEquals(12f, shapes.small.topStart.calculateSizePx(size, density))
-        assertEquals(16f, shapes.medium.topStart.calculateSizePx(size, density))
-        assertEquals(20f, shapes.large.topStart.calculateSizePx(size, density))
-        assertEquals(28f, shapes.extraLarge.topStart.calculateSizePx(size, density))
+        assertEquals(8f, radiusPx(shapes.extraSmall))
+        assertEquals(12f, radiusPx(shapes.small))
+        assertEquals(16f, radiusPx(shapes.medium))
+        assertEquals(20f, radiusPx(shapes.large))
+        assertEquals(28f, radiusPx(shapes.extraLarge))
         val type = skinTypography(Skin.CLASSIC)
         assertEquals(34.sp, type.displayLarge.fontSize)
         assertEquals(FontWeight.Bold, type.displayLarge.fontWeight)
