@@ -113,7 +113,6 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.SwipeToDismissBox
 import androidx.compose.material3.SwipeToDismissBoxValue
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -3775,7 +3774,7 @@ fun BrowserScreen(
                                 modifier = Modifier.weight(1f),
                                 style = MaterialTheme.typography.bodyLarge
                             )
-                            Switch(
+                            FrostSwitch(
                                 checked = !infoSite.disableBlocking,
                                 onCheckedChange = { enabled ->
                                     engine.setBlockingEnabled(infoHost, enabled)
@@ -3836,7 +3835,7 @@ fun BrowserScreen(
                                 modifier = Modifier.weight(1f),
                                 style = MaterialTheme.typography.bodyLarge
                             )
-                            Switch(
+                            FrostSwitch(
                                 checked = store.setting("popupStrict", "true") == "true",
                                 onCheckedChange = {
                                     store.putSetting("popupStrict", it.toString())

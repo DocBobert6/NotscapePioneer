@@ -44,7 +44,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Slider
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -212,7 +211,7 @@ private fun ToggleRow(
                 )
             }
         }
-        Switch(checked = checked, onCheckedChange = onCheckedChange)
+        FrostSwitch(checked = checked, onCheckedChange = onCheckedChange)
     }
 }
 
@@ -571,6 +570,34 @@ fun SettingsScreen(
                     }
                 }
                 InsetDivider()
+                // Alpha.70: design skins, beside the theme picker.
+                // Classic is the shipped look and the default;
+                // HIGdroid and Depthform dress the same chrome in
+                // their own material. The theme mode above keeps
+                // working inside every skin, and Material You
+                // becomes accent-only outside Classic.
+                val skin = Skin.normalize(store.setting("skin", Skin.CLASSIC))
+                ChoiceRow(
+                    label = "Skin: Classic",
+                    supporting = "The Mariner look, as shipped",
+                    selected = skin == Skin.CLASSIC,
+                    onClick = { store.putSetting("skin", Skin.CLASSIC) }
+                )
+                InsetDivider()
+                ChoiceRow(
+                    label = "Skin: HIGdroid",
+                    supporting = "iOS design on Android",
+                    selected = skin == Skin.HIGDROID,
+                    onClick = { store.putSetting("skin", Skin.HIGDROID) }
+                )
+                InsetDivider()
+                ChoiceRow(
+                    label = "Skin: Depthform",
+                    supporting = "Layered depth, matte paper",
+                    selected = skin == Skin.DEPTHFORM,
+                    onClick = { store.putSetting("skin", Skin.DEPTHFORM) }
+                )
+                InsetDivider()
                 // Batch 1: address bar position (Mariner
                 // SettingsScreen.kt:927-934), default Bottom.
                 val barPosition = store.setting("barPosition", "bottom")
@@ -894,7 +921,7 @@ fun SettingsScreen(
                         modifier = Modifier.weight(1f),
                         style = MaterialTheme.typography.bodyLarge
                     )
-                    Switch(
+                    FrostSwitch(
                         checked = store.setting("popupStrict", "true") == "true",
                         onCheckedChange = {
                             store.putSetting("popupStrict", it.toString())
