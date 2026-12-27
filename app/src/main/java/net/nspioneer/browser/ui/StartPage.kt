@@ -135,15 +135,11 @@ fun StartPage(
     // Pioneer keeps only that — light/dark colours,
     // no custom photo — unless a custom photo is chosen,
     // which always wins (Batch 4, Mariner 0.0.963).
+    // Alpha.70: the fallback colour is the active skin's,
+    // resolved by the theme for the current mode, so it
+    // follows skin and light/dark together.
     val wallpaper = store.setting("wallpaper", "auto")
-    val themeMode = store.setting("themeMode", "system")
-    val systemDark = androidx.compose.foundation.isSystemInDarkTheme()
-    val appDark = when (themeMode) {
-        "dark", "materialyou-dark" -> true
-        "light", "materialyou-light" -> false
-        else -> systemDark
-    }
-    val wallpaperColor = if (appDark) Color(0xFF0A0A0A) else Color(0xFFFFFFFF)
+    val wallpaperColor = Frost.wallpaperColor
     // Custom photo (Batch 4): copied into app files by
     // Settings and drawn over the themed colour, which stays
     // as the fallback while no photo exists. Keyed on the

@@ -1885,7 +1885,7 @@ fun SettingsScreen(
                     onClick = { confirmClearAll = true },
                     colors = ButtonDefaults.buttonColors(
                         containerColor = MaterialTheme.colorScheme.error,
-                        contentColor = Color.White
+                        contentColor = MaterialTheme.colorScheme.onError
                     ),
                     modifier = Modifier.fillMaxWidth()
                 ) { Text("Erase everything") }
